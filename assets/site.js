@@ -26,6 +26,9 @@ const nav = document.querySelector('[data-nav]');
       'pro-preview': '_pro_preview',
       'pro-host': '_pro_host',
       'walking-guide': '_walking_guide',
+      'indoor': '_indoor',
+      'split-walk': '_split_walk',
+      'pikmin-guide': '_pikmin_guide',
     }[entry] || '';
     destination.searchParams.set('ct', campaign + suffix);
     destination.searchParams.set('mt', '8');
@@ -34,7 +37,7 @@ const nav = document.querySelector('[data-nav]');
 
   // Retain the channel while someone reads another public marketing page.
   if (!channels.has(source)) return;
-  const marketingPages = new Set(['/', '/how-it-works/', '/features/', '/walking-motivation-app/', '/cardio-motivation-app/', '/build-a-cardio-habit/']);
+  const marketingPages = new Set(['/', '/how-it-works/', '/features/', '/walking-motivation-app/', '/cardio-motivation-app/', '/build-a-cardio-habit/', '/treadmill-walking-game/', '/blog/two-short-walks/', '/pikmin-bloom-alternative/']);
   document.querySelectorAll('a[href]').forEach((link) => {
     if (link.getAttribute('href').startsWith('#')) return;
     const destination = new URL(link.href, window.location.href);
