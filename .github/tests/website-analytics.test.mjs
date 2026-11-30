@@ -145,3 +145,12 @@ test('the feature guide waits for consent and excludes referral and account deta
   assert(!JSON.stringify(p.commands()).includes('1122334455'));
   assert(!JSON.stringify(p.commands()).includes('private@example.com'));
 });
+
+test('walking guide clicks retain their approved Apple campaign label', () => {
+  const p = page({url: 'https://cardiaworld.com/walking-motivation-app/', saved: {value: 'granted', updatedAt: Date.now()}});
+  for (const token of ['website_walking_guide', 'instagram_paid_walking_guide', 'untrusted_value']) {
+    p.clickLink('https://apps.apple.com/us/app/cardia-world/id6815041207?ct=' + token);
+  }
+  const campaigns = p.events().filter(event => event[1] === 'app_store_click').map(event => event[2].website_campaign);
+  assert.deepEqual(campaigns, ['website_walking_guide', 'instagram_paid_walking_guide', 'website']);
+});

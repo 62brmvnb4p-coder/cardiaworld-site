@@ -114,7 +114,7 @@
     try { destination = new URL(link.href, location.href); } catch { return; }
     if (destination.protocol !== 'https:' || destination.hostname !== 'apps.apple.com' || !destination.pathname.endsWith('/id6815041207')) return;
     const token = destination.searchParams.get('ct') || '';
-    const knownToken = /^(?:website|(?:tiktok|facebook|instagram|reddit)_(?:paid|organic))(?:_pro_(?:preview|host))?$/.test(token);
+    const knownToken = /^(?:website|(?:tiktok|facebook|instagram|reddit)_(?:paid|organic))(?:_(?:pro_preview|pro_host|walking_guide|indoor|split_walk|pikmin_guide))?$/.test(token);
     gtag('event', 'app_store_click', {...page, send_to: measurementId, link_url: 'https://apps.apple.com/us/app/cardia-world/id6815041207', website_campaign: knownToken ? token : campaign});
   });
 })();
