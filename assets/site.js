@@ -86,7 +86,7 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
 
 // Optional website analytics manages consent before loading Google's tag.
 const analytics = document.createElement('script');
-analytics.src = '/assets/analytics.js?v=20261124-plans';
+analytics.src = '/assets/analytics.js?v=20261130-walk';
 analytics.async = true;
 document.head.appendChild(analytics);
 
